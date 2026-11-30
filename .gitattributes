@@ -1,0 +1,4 @@
+# Windows: hoia skriptid ja konfid alati LF reavahetustega (muidu konteinerites ei käivitu)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
