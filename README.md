@@ -125,4 +125,7 @@ docker compose logs -f nginx app1 app2
 
 ## 👥 Meeskond
 
+Aleks Tagirov (projektijuht, rakendus) · Serhii Slesarchuk (Nginx, HTTPS) · Robert Lehtmann (andmebaas, varundus, HA) · Deniss Melnikov (DevOps, monitooring)
+
+
 Vt [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md#1-meeskond-ja-rollid).

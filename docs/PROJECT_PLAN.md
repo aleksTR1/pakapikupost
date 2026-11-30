@@ -1,18 +1,16 @@
 # Projektiplaan ja tehniline spetsifikatsioon – Päkapiku Post
 
 > 1. faasi (Tiim ja idee) ja 2. faasi (Plaan ja arhitektuur) esitluse alusmaterjal.
-> Asenda `[Nimi]` meeskonnaliikmete nimedega.
 
 ## 1. Meeskond ja rollid
 
 | Liige | Roll | Vastutus (kaitsel tutvustab) |
 |---|---|---|
-| [Nimi 1] | **Projektijuht / Scrum Master + Rakendusarendaja** | Ajakava, Kanban tahvel, Flask rakendus, DB skeem, kasutajajuhend |
-| [Nimi 2] | **Võrgu- ja veebiinsener** | Nginx koormusjaotur, HTTPS/TLS, tõrkesiire, rate limit, koormustest |
-| [Nimi 3] | **Andmebaasi administraator (DBA)** | PostgreSQL, replikatsioon, varundus + taastamine, HA plaan |
-| [Nimi 4] | **DevOps / SRE (monitooring)** | Docker Compose, Prometheus, Loki, Grafana töölaud, alertid, admin juhend |
+| Aleks Tagirov | **Projektijuht / Scrum Master + Rakendusarendaja** | Ajakava, Kanban tahvel, Flask rakendus, DB skeem, kasutajajuhend |
+| Serhii Slesarchuk | **Võrgu- ja veebiinsener** | Nginx koormusjaotur, HTTPS/TLS, tõrkesiire, rate limit, koormustest |
+| Robert Lehtmann | **Andmebaasi administraator (DBA)** | PostgreSQL, replikatsioon, varundus + taastamine, HA plaan |
+| Deniss Melnikov | **DevOps / SRE (monitooring)** | Docker Compose, Prometheus, Loki, Grafana töölaud, alertid, admin juhend |
 
-> 3-liikmelise tiimi korral liidetakse rollid 1 ja 4; 2-liikmelise korral: (1+2) ja (3+4).
 
 ## 2. Idee ja Elevator Pitch (1. faas, 10–15 min)
 
