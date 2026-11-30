@@ -1,0 +1,33 @@
+name: E2E test (docker compose)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Seadistus (.env)
+        run: |
+          cp .env.example .env
+          sed -i 's/^BACKUP_CRON=.*/BACKUP_CRON="* * * * *"/' .env
+
+      - name: Compose konfiguratsiooni kontroll
+        run: docker compose config -q
+
+      - name: Käivitus (docker compose up --build)
+        run: docker compose up -d --build
+
+      - name: Täielik demo-test
+        run: ./scripts/e2e-test.sh
+
+      - name: Logid (vea korral)
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=80
