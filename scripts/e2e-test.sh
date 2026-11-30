@@ -77,8 +77,9 @@ Q=$(gf "/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum(app_http_re
 echo "$Q" | grep -q '"value"' && ok "Rakenduse mõõdikud Prometheuses ($(echo "$Q" | python3 -c 'import sys,json;print(json.load(sys.stdin)["data"]["result"][0]["value"][1])' 2>/dev/null) päringut)" || bad "Rakenduse mõõdikuid pole"
 
 echo "== 8. Käsitsi DB failover (replika → primaar)"
-echo jah | ./scripts/db-promote-replica.sh && sleep 10
-CODE=$(wish "Pärast-DB-failoverit" "Uus primaar töötab"); [ "$CODE" = "302" ] && ok "Pärast DB failoverit salvestamine töötab" || bad "Pärast DB failoverit ($CODE)"
+echo jah | ./scripts/db-promote-replica.sh
+for i in $(seq 1 10); do CODE=$(wish "Pärast-DB-failoverit" "Uus primaar töötab"); [ "$CODE" = "302" ] && break; sleep 3; done
+[ "$(sql "SELECT count(*) FROM wishes WHERE child_name='Pärast-DB-failoverit'" db-replica)" -ge 1 ] && ok "Uus kirje on uues primaaris (endine replika)" || bad "Uut kirjet pole uues primaaris" [ "$CODE" = "302" ] && ok "Pärast DB failoverit salvestamine töötab" || bad "Pärast DB failoverit ($CODE)"
 
 echo; echo "================ TULEMUS: $PASS OK, $FAIL VIGA ================"
 [ "$FAIL" -eq 0 ]
