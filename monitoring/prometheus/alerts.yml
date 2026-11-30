@@ -1,0 +1,45 @@
+groups:
+  - name: pakapikupost
+    rules:
+      - alert: AppServerDown
+        expr: up{job="app"} == 0
+        for: 15s
+        labels: { severity: warning }
+        annotations:
+          summary: "Rakendusserver {{ $labels.instance }} ei vasta"
+          description: "Nginx suunab liikluse teisele nodile. Kontrolli: docker compose ps"
+
+      - alert: AllAppServersDown
+        expr: sum(up{job="app"}) == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "KÕIK rakendusserverid on maas – teenus ei tööta!"
+
+      - alert: DatabaseDown
+        expr: pg_up == 0
+        for: 15s
+        labels: { severity: critical }
+        annotations:
+          summary: "PostgreSQL ({{ $labels.role }}) ei vasta"
+
+      - alert: ReplicationLagHigh
+        expr: pg_replication_lag_seconds{role="replica"} > 30
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "Replika jääb primaarist maha {{ $value | humanizeDuration }}"
+
+      - alert: High5xxRate
+        expr: sum(rate(app_http_requests_total{status=~"5.."}[1m])) / clamp_min(sum(rate(app_http_requests_total[1m])), 0.001) > 0.05
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "5xx vigade osakaal üle 5%"
+
+      - alert: ContainerHighMemory
+        expr: container_memory_usage_bytes{name=~".+"} > 1.5e9
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "Konteiner {{ $labels.name }} kasutab üle 1.5 GB RAM-i"

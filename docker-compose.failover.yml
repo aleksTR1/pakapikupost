@@ -1,0 +1,14 @@
+# Kasutatakse ainult pärast käsitsi failover'it (scripts/db-promote-replica.sh):
+# rakendused kirjutavad ja loevad nüüd endisest replikast.
+services:
+  app1:
+    environment:
+      DB_HOST: db-replica
+      DB_READ_HOST: db-replica
+  app2:
+    environment:
+      DB_HOST: db-replica
+      DB_READ_HOST: db-replica
+  backup:
+    environment:
+      PGHOST: db-replica

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🎅 Päkapiku Post</h1>
+<p class="sub">Saada oma jõulusoov päkapikkudele – iga soov salvestub andmebaasi ja päkapikud märgivad, kui kingitus on valmis.</p>
+
+{% if ok %}<div class="flash ok">✅ {{ ok }}</div>{% endif %}
+{% if error %}<div class="flash err">⚠️ {{ error }}</div>{% endif %}
+
+<div class="grid">
+  <section class="card">
+    <h2 style="margin-top:0">✉️ Uus soov</h2>
+    <form method="post" action="/wishes">
+      <label for="child_name">Nimi *</label>
+      <input id="child_name" name="child_name" maxlength="80" required placeholder="nt Mari">
+      <label for="city">Linn</label>
+      <input id="city" name="city" maxlength="80" placeholder="nt Tallinn">
+      <label for="category">Kategooria</label>
+      <select id="category" name="category">
+        {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+      <label for="wish">Soov *</label>
+      <textarea id="wish" name="wish" maxlength="500" required placeholder="Mida sa jõuluvanalt soovid?"></textarea>
+      <button class="primary" type="submit">Saada päkapikkudele 🎁</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="stats">
+      <a class="stat {% if not status_filter %}active{% endif %}" href="/"><b>{{ total }}</b>kõik</a>
+      {% for s in statuses %}
+      <a class="stat {% if status_filter == s %}active{% endif %}" href="/?status={{ s }}"><b>{{ stats[s] }}</b>{{ s }}</a>
+      {% endfor %}
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Kes / kust</th><th>Soov</th><th>Staatus</th></tr></thead>
+      <tbody>
+      {% for w in wishes %}
+        <tr>
+          <td>{{ w.id }}</td>
+          <td><b>{{ w.child_name }}</b><br><span class="muted">{{ w.city or "—" }}</span></td>
+          <td>{{ w.wish }}<br><span class="muted">{{ w.category }} · {{ w.created_at.strftime("%d.%m %H:%M") }} · {{ w.served_by or "" }}</span></td>
+          <td>
+            <span class="badge b-{{ w.status }}">{{ w.status }}</span><br>
+            <form class="inline" method="post" action="/wishes/{{ w.id }}/status">
+              <select name="status">{% for s in statuses %}<option value="{{ s }}" {% if s == w.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+              <button type="submit">OK</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">Soove veel pole – ole esimene!</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

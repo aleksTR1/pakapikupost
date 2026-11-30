@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Päkapiku Post 🎄</title>
+  <style>
+    :root { --node: {{ color }}; --bg:#0b1220; --card:#121b2e; --line:#22304d; --txt:#e6edf7; --muted:#8b9bb8; --ok:#2e7d32; --err:#c62828; --green:#39d98a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--txt); }
+    .nodebar { background:var(--node); color:#fff; padding:.55rem 1rem; font-weight:600; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; font-size:.95rem; }
+    .nodebar code { background:rgba(0,0,0,.25); padding:.1rem .4rem; border-radius:4px; }
+    main { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 3rem; }
+    h1 { margin:.2rem 0 .3rem; font-size:2rem; color:var(--green); }
+    .sub { color:var(--muted); margin:0 0 1.5rem; }
+    .grid { display:grid; grid-template-columns: 360px 1fr; gap:1.25rem; }
+    @media (max-width: 860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.1rem; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin:.7rem 0 .25rem; }
+    input, select, textarea { width:100%; padding:.6rem .7rem; border-radius:8px; border:1px solid var(--line); background:#0d1526; color:var(--txt); font:inherit; }
+    textarea { min-height:90px; resize:vertical; }
+    button { cursor:pointer; border:0; border-radius:8px; padding:.65rem 1rem; font:inherit; font-weight:600; }
+    .primary { background:var(--green); color:#04210f; width:100%; margin-top:1rem; }
+    .stats { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .stat { background:#0d1526; border:1px solid var(--line); border-radius:10px; padding:.5rem .8rem; text-decoration:none; color:var(--txt); }
+    .stat b { font-size:1.2rem; display:block; }
+    .stat.active { border-color:var(--green); }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    th, td { text-align:left; padding:.55rem .4rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:500; }
+    .badge { display:inline-block; padding:.1rem .5rem; border-radius:999px; font-size:.78rem; }
+    .b-uus { background:#1565c0; } .b-töös { background:#ef6c00; } .b-valmis { background:var(--ok); }
+    .muted { color:var(--muted); font-size:.8rem; }
+    .flash { padding:.7rem 1rem; border-radius:8px; margin-bottom:1rem; }
+    .flash.ok { background:rgba(46,125,50,.25); border:1px solid var(--ok); }
+    .flash.err { background:rgba(198,40,40,.25); border:1px solid var(--err); }
+    form.inline { display:inline; }
+    form.inline select { width:auto; padding:.25rem; font-size:.8rem; }
+    form.inline button { padding:.25rem .5rem; font-size:.8rem; background:#22304d; color:var(--txt); }
+    footer { color:var(--muted); font-size:.8rem; margin-top:2rem; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="nodebar">
+    <span>⚙️ Vastas: {{ node }}</span>
+    <span>konteiner <code>{{ hostname }}</code>{% if read_source %} · andmed loeti: <code>{{ read_source }}</code>{% endif %}</span>
+  </div>
+  <main>
+    {% block content %}{% endblock %}
+    <footer>Päkapiku Post · RS 10.0 Rakendusserverid lõpuprojekt · Nginx LB → 2× Flask → PostgreSQL (Primary + Replica)</footer>
+  </main>
+</body>
+</html>
