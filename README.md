@@ -1,5 +1,7 @@
 # 🎅 Päkapiku Post – RS 10.0 Rakendusserverite lõpuprojekt
 
+[![E2E test (docker compose)](https://github.com/aleksTR1/pakapikupost/actions/workflows/e2e.yml/badge.svg)](https://github.com/aleksTR1/pakapikupost/actions/workflows/e2e.yml)
+
 Töökindel ja turvaline veebitaristu jõulusoovide rakendusele, mis on täielikult üles ehitatud **Docker Compose**'iga.
 Kasutaja saadab veebivormi kaudu jõulusoovi, see salvestub PostgreSQL-i ning päkapikud märgivad soovi staatust (`uus → töös → valmis`).
 
@@ -35,6 +37,7 @@ Oota ~30–60 s ja ava:
 > Brauser hoiatab self-signed sertifikaadi eest → *Advanced → Proceed*. Domeeninime jaoks lisa `/etc/hosts` faili rida `127.0.0.1 pakapikupost.local`.
 
 Kontroll: `docker compose ps` – kõik teenused peavad olema `running` / `healthy`.
+Täielik automaattest: `./scripts/e2e-test.sh` (HTTPS, LB, DB, replika, varundus, failover, monitooring – 30 kontrolli). Sama test jookseb GitHub Actionsis iga pushi järel.
 
 ---
 
@@ -107,6 +110,7 @@ graph TD
 ## 🛠️ Kasulikud käsud
 
 ```bash
+./scripts/e2e-test.sh                # KOGU demo automaattest (30 kontrolli)
 ./scripts/loadtest.sh 1000 50        # koormustest – näitab app1/app2 jaotust
 ./scripts/failover-demo.sh           # docker stop app1 → teenus töötab edasi → start
 ./scripts/backup-now.sh              # varundus kohe
