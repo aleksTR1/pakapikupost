@@ -47,9 +47,9 @@ ls backups/*.sql.gz >/dev/null 2>&1 && ok "Automaatne varukoopia tehti käivitus
 ./scripts/restore-test.sh && ok "Varundus + taastamine (restore-test.sh)" || bad "restore-test.sh ebaõnnestus"
 
 echo "== 5. Tõrkekindlus: docker stop app1"
-docker stop app1 >/dev/null; sleep 3
-OUT=$(for i in $(seq 1 10); do curl -sk -o /dev/null -w '%{http_code} %header{x-app-node}\n' "$URL/"; done | sort | uniq -c); echo "$OUT"
-echo "$OUT" | grep -vq " 200 " && bad "app1 maas: leht andis vigu" || ok "app1 maas: 10/10 päringut HTTP 200 (app2)"
+docker stop app1 >/dev/null; sleep 1
+OUT=$(for i in $(seq 1 20); do curl -sk -o /dev/null -w '%{http_code} %header{x-app-node}\n' "$URL/"; done | sort | uniq -c); echo "$OUT"
+echo "$OUT" | grep -vq " 200 " && bad "app1 maas: leht andis vigu" || ok "app1 maas: 20/20 päringut HTTP 200 (app2)"
 CODE=$(wish "Failover-test" "Sisestus ajal, kui app1 on maas"); [ "$CODE" = "302" ] && ok "Sisestus töötab ka app1-ta" || bad "Sisestus app1-ta ($CODE)"
 sleep 30
 gf "/api/datasources/proxy/uid/prometheus/api/v1/alerts" | grep -q '"AppServerDown"' && ok "Prometheus alert AppServerDown käivitus" || bad "Alert AppServerDown puudub"
