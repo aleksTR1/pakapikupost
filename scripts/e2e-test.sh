@@ -68,6 +68,8 @@ for job in app nginx postgres cadvisor; do
   echo "$T" | python3 -c "import sys,json;t=[x for x in json.load(sys.stdin)['data']['activeTargets'] if x['labels']['job']=='$job'];sys.exit(0 if t and all(x['health']=='up' for x in t) else 1)" \
     && ok "Prometheus target '$job' UP" || bad "Prometheus target '$job' pole UP"
 done
+N=$(gf "/api/datasources/proxy/uid/prometheus/api/v1/query?query=max(up%7Bjob%3D%22app%22%2Cinstance%3D%22app1%3A6001%22%7D)%20or%20vector(0)" | python3 -c "import sys,json;print(len(json.load(sys.stdin)['data']['result']))")
+[ "$N" = "1" ] && ok "Grafana oleku paneel näitab ühte väärtust (ÜLEVAL/MAAS)" || bad "Oleku paneelil $N väärtust"
 gf "/api/dashboards/uid/pakapikupost" | grep -q "Päkapiku Post" && ok "Grafana töölaud on provisioned" || bad "Grafana töölauda pole"
 gf "/api/datasources/proxy/uid/loki/loki/api/v1/label/service/values" | grep -q nginx && ok "Loki saab Nginx logisid" || bad "Lokis pole Nginx logisid"
 NOW=$(date +%s)000000000; START=$(( $(date +%s) - 600 ))000000000

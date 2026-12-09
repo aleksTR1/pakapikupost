@@ -82,7 +82,7 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -93,7 +93,7 @@
       },
       "targets": [
         {
-          "expr": "up{job=\"app\",instance=\"app1:6001\"} or vector(0)",
+          "expr": "max(up{job=\"app\",instance=\"app1:6001\"}) or vector(0)",
           "legendFormat": "",
           "refId": "A",
           "datasource": {
@@ -158,7 +158,7 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -169,7 +169,7 @@
       },
       "targets": [
         {
-          "expr": "up{job=\"app\",instance=\"app2:6002\"} or vector(0)",
+          "expr": "max(up{job=\"app\",instance=\"app2:6002\"}) or vector(0)",
           "legendFormat": "",
           "refId": "A",
           "datasource": {
@@ -234,7 +234,7 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -245,7 +245,7 @@
       },
       "targets": [
         {
-          "expr": "nginx_up or vector(0)",
+          "expr": "max(nginx_up) or vector(0)",
           "legendFormat": "",
           "refId": "A",
           "datasource": {
@@ -310,7 +310,7 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -321,7 +321,7 @@
       },
       "targets": [
         {
-          "expr": "pg_up{role=\"primary\"} or vector(0)",
+          "expr": "max(pg_up{role=\"primary\"}) or vector(0)",
           "legendFormat": "",
           "refId": "A",
           "datasource": {
@@ -386,7 +386,7 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -397,7 +397,7 @@
       },
       "targets": [
         {
-          "expr": "pg_up{role=\"replica\"} or vector(0)",
+          "expr": "max(pg_up{role=\"replica\"}) or vector(0)",
           "legendFormat": "",
           "refId": "A",
           "datasource": {
@@ -452,7 +452,7 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -463,7 +463,7 @@
       },
       "targets": [
         {
-          "expr": "pg_replication_lag_seconds{role=\"replica\"}",
+          "expr": "max(pg_replication_lag_seconds{role=\"replica\"})",
           "legendFormat": "",
           "refId": "A",
           "datasource": {
