@@ -6,7 +6,7 @@
 cd pakapikupost
 docker compose up -d --build && sleep 45
 docker compose ps                                  # kõik running/healthy
-./scripts/loadtest.sh 300 20                        # soojendus, et graafikutel oleks andmeid
+./scripts/loadtest.sh 300                           # soojendus, et graafikutel oleks andmeid
 ```
 Ava ette 3 brauseri vahekaarti + terminal (suur font!):
 1. https://pakapikupost.local
@@ -19,7 +19,7 @@ Ava ette 3 brauseri vahekaarti + terminal (suur font!):
 |---|---|---|---|---|
 | 0 | 2 min | Projektijuht | Sissejuhatus, arhitektuuriskeem (README Mermaid) | Probleem → lahendus → 3 taristu kihti |
 | 1 | 4 min | Võrguinsener | **HTTPS + veeb.** Ava https://pakapikupost.local, klõpsa 🔒 → sertifikaat (CN, SAN, kehtivus). `curl -I http://localhost` → **301** HTTPS-ile. Lisa vormist uus soov. | TLS 1.3, HSTS, HTTP→HTTPS |
-| 2 | 3 min | Võrguinsener | **Koormusjaotus.** Värskenda lehte paar korda – riba vahetub sinine/punane. Terminal: `./scripts/loadtest.sh 1000 50` → ~50/50 jaotus. Grafana: „Päringud sekundis nodi kaupa“ | Round-Robin, 2 instantsi |
+| 2 | 3 min | Võrguinsener | **Koormusjaotus.** Värskenda lehte paar korda – riba vahetub sinine/punane. Terminal: `./scripts/loadtest.sh 2000` → ~50/50 jaotus, kõik 200. Grafana: „Päringud sekundis nodi kaupa“. Seejärel `./scripts/loadtest.sh 3000 20 0` → osa vastuseid 429 = Nginxi ülekoormuskaitse (200 päringut/s IP kohta) | Round-Robin, 2 instantsi |
 | 3 | 4 min | DBA | **Andmebaas.** `docker compose exec db-primary psql -U pakapikk -d pakapikupost -c "SELECT id, child_name, wish, served_by FROM wishes ORDER BY id DESC LIMIT 3;"` → äsja lisatud kirje on seal. `./scripts/db-status.sh` → replika `streaming`, kirjete arv sama mõlemas. | Kirje jõudis DB-sse + replikasse |
 | 4 | 4 min | DBA | **Varundus.** `./scripts/backup-now.sh` → uus `.sql.gz` fail. `zcat backups/latest.sql.gz \| grep -A3 "COPY public.wishes"`. Seejärel `./scripts/restore-test.sh` → ✅ TEST OK | Automaatne cron + testitud taastamine |
 | 5 | 5 min | DevOps | **Tõrkekindlus.** Grafana kõrvale. `docker stop app1` → värskenda veebi + lisa uus soov → töötab (punane riba). Grafanas app1 = **MAAS**, liiklus läheb app2-le, Prometheus `/alerts` → `AppServerDown` FIRING. `docker start app1` → taastub. (Kiirelt: `./scripts/failover-demo.sh`) | 0 katkestust kasutajale |
