@@ -111,7 +111,8 @@ graph TD
 
 ```bash
 ./scripts/e2e-test.sh                # KOGU demo automaattest (30 kontrolli)
-./scripts/loadtest.sh 1000 50        # koormustest – näitab app1/app2 jaotust
+./scripts/loadtest.sh                # koormustest (1000 päringut, ~150/s) – app1/app2 jaotus
+./scripts/loadtest.sh 3000 20 0      # piiramatu kiirus – Nginxi ülekoormuskaitse (429)
 ./scripts/failover-demo.sh           # docker stop app1 → teenus töötab edasi → start
 ./scripts/backup-now.sh              # varundus kohe
 ./scripts/restore-test.sh            # varunduse + taastamise automaattest
